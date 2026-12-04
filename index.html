@@ -1,70 +1,174 @@
-<!doctype html>
-<html lang="ckb" dir="rtl">
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07172b"><meta name="description" content="پریمەر سپۆرت - هەواڵ و زانیارییەکانی تۆپی پێ">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
 <title>PREMIER SPORT</title>
 <style>
-:root{--bg:#07172b;--panel:#102b4c;--blue:#1677e8;--light:#8ebfff;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Noto Sans Arabic",sans-serif}
-header{padding:18px 16px;display:flex;align-items:center;gap:12px;background:#0b2039;position:sticky;top:0;z-index:2}
-.logo{width:46px;height:46px;border-radius:13px;background:var(--blue);display:grid;place-items:center;font-size:24px}
-h1{font-size:19px;margin:0;letter-spacing:.5px}header small{color:var(--light)}
-main{padding:15px 14px 90px;max-width:720px;margin:auto}
-.hero{background:linear-gradient(135deg,#123e70,#0d2440);padding:20px;border-radius:20px;margin-bottom:20px}
-.hero h2{font-size:25px;margin:8px 0}.tag{color:#8ebfff;font-size:12px;font-weight:700}
-.hero p,.muted{color:#b8d5f5;line-height:1.8}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}
-.section-title h2{font-size:18px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile,.match,.news{background:#15365d;border:1px solid #24486e;border-radius:15px;padding:15px}
-.tile{min-height:94px;text-align:right;color:white;font:inherit;font-weight:700}
-.tile span{display:block;font-size:24px;margin-bottom:8px}
-.match{margin-bottom:10px}.score{font-size:23px;font-weight:800;direction:ltr;text-align:center;margin:8px}
-.news{margin-bottom:10px}.news h3{margin:5px 0 8px;font-size:16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0b2039;border-top:1px solid #24486e;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:3}
-nav button{background:none;border:0;color:#a4b8ce;font:inherit;font-size:11px;display:grid;gap:4px;justify-items:center}
-nav button.active{color:#58a6ff}button{cursor:pointer}.hidden{display:none}
-.install{background:var(--blue);color:white;border:0;padding:10px 14px;border-radius:12px;font-weight:700}
-footer{text-align:center;color:#7692b1;font-size:12px;margin-top:24px}
+*{box-sizing:border-box}
+body{margin:0;background:#071629;color:white;font-family:Arial,Tahoma,sans-serif}
+header{background:#0b2342;padding:18px;text-align:center;border-bottom:2px solid #1688ff}
+.logo{font-size:27px;font-weight:900;color:white;letter-spacing:1px}
+.logo span{color:#1688ff}
+header p{margin:6px 0 0;color:#a9c9e9;font-size:12px}
+nav{display:flex;overflow-x:auto;background:#0d2b4e;padding:10px;gap:8px}
+nav button{background:#153b64;color:white;border:0;padding:11px 16px;border-radius:9px;white-space:nowrap;font-weight:bold}
+nav button.active{background:#087cff}
+main{padding:16px;max-width:950px;margin:auto}
+.hero{padding:28px 20px;border-radius:18px;background:linear-gradient(120deg,#0753a0,#168cff);margin-bottom:22px}
+.hero h1{font-size:27px;margin:0 0 12px}
+.hero p{line-height:1.9;margin:0;color:#e4f3ff}
+h2{font-size:20px;border-right:4px solid #1688ff;padding-right:10px}
+.card{background:#102b4b;padding:17px;border-radius:14px;margin:12px 0;border:1px solid #1d4268}
+.card h3{margin:5px 0 10px}
+.card p{color:#b6c9df;line-height:1.8}
+.meta{font-size:12px;color:#51b9ff}
+.score{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:8px}
+.team{flex:1;font-weight:bold}
+.team span{display:block;font-size:25px;margin-bottom:8px}
+.result{font-size:23px;font-weight:bold;background:#071629;padding:10px;border-radius:9px;direction:ltr}
+.page{display:none}
+.page.active{display:block}
+input,textarea{width:100%;padding:13px;margin:7px 0;background:#071629;color:white;border:1px solid #31577b;border-radius:9px;font:inherit}
+textarea{min-height:110px}
+.action{background:#087cff;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-weight:bold}
+.note{background:#102b4b;padding:13px;border-radius:10px;color:#b6c9df;line-height:1.8;font-size:13px}
+footer{text-align:center;color:#829bb5;padding:25px;border-top:1px solid #183958;margin-top:30px}
 </style>
 </head>
 <body>
-<header><div class="logo">⚽</div><div><h1>PREMIER SPORT</h1><small>جیهانی تۆپی پێ لێرەیە</small></div></header>
-<main>
-<section id="home">
-<div class="hero"><div class="tag">PREMIER SPORT</div><h2>بەخێربێیت بۆ جیهانی تۆپی پێ</h2><p>خێراترین هەواڵ و زانیارییە وەرزشییەکان لێرە ببینە.</p><button class="install" id="installBtn" hidden>دامەزراندنی ئەپ</button></div>
-<div class="section-title"><h2>بەشەکان</h2></div>
-<div class="grid">
-<button class="tile" data-page="news"><span>📰</span>هەواڵەکان</button>
-<button class="tile" data-page="scores"><span>⚽</span>ئەنجامی یاری</button>
-<button class="tile" data-page="leagues"><span>🏆</span>خولەکان</button>
-<button class="tile" data-page="videos"><span>🎬</span>ڤیدیۆ و هایلایت</button>
-</div>
-<div class="section-title"><h2>نوێترین هەواڵەکان</h2><span class="tag">NEWS</span></div>
-<div class="news"><h3>بەشی هەواڵەکان ئامادەیە</h3><p class="muted">هەواڵەکان لە ڕێگەی بەڕێوەبەرەوە زیاد دەکرێن. ئەم وەشانە نموونەی سەرەتاییە.</p></div>
-</section>
-<section id="news" class="hidden"><div class="section-title"><h2>هەواڵەکانی تۆپی پێ</h2></div><div class="news"><h3>هەواڵی نوێ</h3><p class="muted">بۆ بڵاوکردنەوەی هەواڵی ڕاستەقینە، پێویستە سیستەمی بەڕێوەبردنی هەواڵ زیاد بکرێت.</p></div></section>
-<section id="scores" class="hidden"><div class="section-title"><h2>ئەنجامی یارییەکان</h2></div><div class="match"><div class="muted">نموونەی دیزاین — ئەنجامی ڕاستەقینە نییە</div><div class="score">Barcelona 2 - 1 Real Madrid</div></div><div class="match"><div class="score">Arsenal 1 - 0 Chelsea</div></div></section>
-<section id="leagues" class="hidden"><div class="section-title"><h2>خولەکان</h2></div><div class="grid"><div class="tile">🏆<br>Premier League</div><div class="tile">🏆<br>La Liga</div><div class="tile">🏆<br>Champions League</div><div class="tile">🏆<br>Serie A</div><div class="tile">🏆<br>Bundesliga</div><div class="tile">🏆<br>Ligue 1</div></div></section>
-<section id="videos" class="hidden"><div class="section-title"><h2>ڤیدیۆ و هایلایت</h2></div><div class="news"><p class="muted">ئەم بەشە بۆ زیادکردنی ڤیدیۆ و هایلایت ئامادەیە.</p></div></section>
-<footer>PREMIER SPORT © 2026</footer>
-</main>
+
+<header>
+  <div class="logo">PREMIER <span>SPORT</span> ⚽</div>
+  <p>THE HOME OF SPORTS</p>
+</header>
+
 <nav>
-<button class="active" data-page="home">🏠<span>سەرەکی</span></button>
-<button data-page="news">📰<span>هەواڵ</span></button>
-<button data-page="scores">⚽<span>ئەنجام</span></button>
-<button data-page="leagues">🏆<span>خولەکان</span></button>
-<button data-page="videos">🎬<span>ڤیدیۆ</span></button>
+  <button class="active" onclick="showPage('home',this)">سەرەتا</button>
+  <button onclick="showPage('news',this)">هەواڵ</button>
+  <button onclick="showPage('scores',this)">ئەنجامەکان</button>
+  <button onclick="showPage('leagues',this)">لیگەکان</button>
+  <button onclick="showPage('videos',this)">ڤیدیۆ</button>
+  <button onclick="showPage('admin',this)">بەڕێوەبەر</button>
 </nav>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <h1>بەخێربێیت بۆ پریمەر سپۆرت</h1>
+    <p>خێراترین هەواڵ و زانیارییەکانی جیهانی وەرزش لە یەک شوێن.</p>
+  </div>
+  <h2>نوێترین هەواڵ</h2>
+  <div id="homeNews"></div>
+  <h2>ئەنجامەکان</h2>
+  <div class="card score">
+    <div class="team"><span>🔵🔴</span>بارسێلۆنا</div>
+    <div class="result">2 - 1</div>
+    <div class="team"><span>⚪</span>ڕیاڵ مەدرید</div>
+  </div>
+  <p class="note">تێبینی: ئەنجامەکان نموونەیین و زیندوو نین.</p>
+</section>
+
+<section id="news" class="page">
+  <h2>هەموو هەواڵەکان</h2>
+  <div id="allNews"></div>
+</section>
+
+<section id="scores" class="page">
+  <h2>ئەنجامەکانی یاری</h2>
+  <div class="card score">
+    <div class="team"><span>🔵🔴</span>بارسێلۆنا</div>
+    <div class="result">2 - 1</div>
+    <div class="team"><span>⚪</span>ڕیاڵ مەدرید</div>
+  </div>
+  <div class="card score">
+    <div class="team"><span>🔴</span>ئارسیناڵ</div>
+    <div class="result">1 - 0</div>
+    <div class="team"><span>🔵</span>چێڵسی</div>
+  </div>
+  <p class="note">ئەم ئەنجامانە تەنها بۆ نموونەن.</p>
+</section>
+
+<section id="leagues" class="page">
+  <h2>لیگەکان</h2>
+  <div class="card">🏆 لیگای ئینگلیزی — Premier League</div>
+  <div class="card">🇪🇸 لا لیگا — La Liga</div>
+  <div class="card">🇮🇹 سری ئا — Serie A</div>
+  <div class="card">🇩🇪 بوندسلیگا — Bundesliga</div>
+  <div class="card">🇫🇷 لیگ 1 — Ligue 1</div>
+  <div class="card">🏆 چامپیۆنزلیگ — Champions League</div>
+</section>
+
+<section id="videos" class="page">
+  <h2>ڤیدیۆ</h2>
+  <p class="note">بەشی ڤیدیۆ ئامادەیە بۆ زیادکردنی ڤیدیۆ و کورتەی یارییەکان.</p>
+</section>
+
+<section id="admin" class="page">
+  <h2>بەڕێوەبەرایەتی</h2>
+  <p class="note">ئەم فۆڕمە تەنها بۆ تاقیکردنەوەیە. بڵاوکردنەوەی گشتی و پارێزراو پێویستی بە چوونەژوورەوە و داتابەیسی Supabase هەیە.</p>
+  <div class="card">
+    <input id="title" placeholder="ناونیشانی هەواڵ">
+    <textarea id="body" placeholder="ناوەڕۆکی هەواڵ"></textarea>
+    <button class="action" onclick="addNews()">بڵاوکردنەوەی هەواڵ</button>
+    <p id="message"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 PREMIER SPORT</footer>
+
 <script>
-const pages=["home","news","scores","leagues","videos"];
-function show(p){pages.forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==p));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));window.scrollTo(0,0)}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
-let deferredPrompt;const installBtn=document.getElementById("installBtn");
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
-installBtn.addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true});
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+let news = [
+ {title:"بەخێربێن بۆ پریمەر سپۆرت",body:"هەموو نوێترین هەواڵەکانی وەرزش لێرە بەدواداچوون بکە."},
+ {title:"جیهانی تۆپی پێ",body:"هەواڵ و زانیارییەکانی یانەکان و پاڵەوانیەتییەکان."}
+];
+
+function safeText(text){
+ return String(text).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderNews(){
+ let html=news.map(n=>`
+ <div class="card">
+ <div class="meta">PREMIER SPORT</div>
+ <h3>${safeText(n.title)}</h3>
+ <p>${safeText(n.body)}</p>
+ </div>`).join("");
+ document.getElementById("homeNews").innerHTML=html;
+ document.getElementById("allNews").innerHTML=html;
+}
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function addNews(){
+ let title=document.getElementById("title").value.trim();
+ let body=document.getElementById("body").value.trim();
+ if(!title||!body){
+  document.getElementById("message").textContent="تکایە هەموو خانەکان پڕ بکەرەوە.";
+  return;
+ }
+ news.unshift({title,body});
+ renderNews();
+ document.getElementById("title").value="";
+ document.getElementById("body").value="";
+ document.getElementById("message").textContent="هەواڵەکە زیادکرا.";
+}
+
+renderNews();
 </script>
-</body></html>
+</body>
+    </html>
+    
