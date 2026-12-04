@@ -2,16 +2,11 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-    
-</script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-    
-  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a35">
 <title>PREMIER SPORT</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071629;color:white;font-family:Arial,Tahoma,sans-serif}
@@ -42,8 +37,13 @@ textarea{min-height:110px}
 .action{background:#087cff;color:white;border:0;padding:13px;border-radius:9px;width:100%;font-weight:bold}
 .note{background:#102b4b;padding:13px;border-radius:10px;color:#b6c9df;line-height:1.8;font-size:13px}
 footer{text-align:center;color:#829bb5;padding:25px;border-top:1px solid #183958;margin-top:30px}
+.hidden{display:none!important}
+.status{padding:12px;border-radius:9px;margin:10px 0;background:#102b4b;color:#b6c9df;line-height:1.7}
+.status.error{color:#ffb5b5}
+.status.success{color:#a9f5c5}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -115,12 +115,31 @@ footer{text-align:center;color:#829bb5;padding:25px;border-top:1px solid #183958
 
 <section id="admin" class="page">
   <h2>بەڕێوەبەرایەتی</h2>
-  <p class="note">ئەم فۆڕمە تەنها بۆ تاقیکردنەوەیە. بڵاوکردنەوەی گشتی و پارێزراو پێویستی بە چوونەژوورەوە و داتابەیسی Supabase هەیە.</p>
-  <div class="card">
-    <input id="title" placeholder="ناونیشانی هەواڵ">
-    <textarea id="body" placeholder="ناوەڕۆکی هەواڵ"></textarea>
-    <button class="action" onclick="addNews()">بڵاوکردنەوەی هەواڵ</button>
-    <p id="message"></p>
+
+  <div id="loginPanel" class="card">
+    <h3>چوونەژوورەوە</h3>
+    <p class="note">بە هەژماری Supabase بچۆ ژوورەوە.</p>
+    <input id="email" type="email" placeholder="ئیمەیڵ">
+    <input id="password" type="password" placeholder="وشەی نهێنی">
+    <button class="action" id="loginButton" onclick="login()">چوونەژوورەوە</button>
+    <div id="loginMessage" class="status hidden"></div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <div class="card">
+      <div class="meta">PREMIER SPORT MANAGEMENT</div>
+      <h3 id="roleTitle">OWNER – PREMIER SPORT</h3>
+      <p id="userEmail"></p>
+      <button class="action" onclick="logout()">چوونەدەرەوە</button>
+    </div>
+
+    <div class="card">
+      <h3>بڵاوکردنەوەی هەواڵ</h3>
+      <input id="title" placeholder="ناونیشانی هەواڵ">
+      <textarea id="body" placeholder="ناوەڕۆکی هەواڵ"></textarea>
+      <button class="action" id="publishButton" onclick="addNews()">بڵاوکردنەوە</button>
+      <div id="publishMessage" class="status hidden"></div>
+    </div>
   </div>
 </section>
 
@@ -128,53 +147,4 @@ footer{text-align:center;color:#829bb5;padding:25px;border-top:1px solid #183958
 
 <footer>© 2026 PREMIER SPORT</footer>
 
-<script>
-let news = [
- {title:"بەخێربێن بۆ پریمەر سپۆرت",body:"هەموو نوێترین هەواڵەکانی وەرزش لێرە بەدواداچوون بکە."},
- {title:"جیهانی تۆپی پێ",body:"هەواڵ و زانیارییەکانی یانەکان و پاڵەوانیەتییەکان."}
-];
-
-function safeText(text){
- return String(text).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function renderNews(){
- let html=news.map(n=>`
- <div class="card">
- <div class="meta">PREMIER SPORT</div>
- <h3>${safeText(n.title)}</h3>
- <p>${safeText(n.body)}</p>
- </div>`).join("");
- document.getElementById("homeNews").innerHTML=html;
- document.getElementById("allNews").innerHTML=html;
-}
-
-function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- window.scrollTo(0,0);
-}
-
-function addNews(){
- let title=document.getElementById("title").value.trim();
- let body=document.getElementById("body").value.trim();
- if(!title||!body){
-  document.getElementById("message").textContent="تکایە هەموو خانەکان پڕ بکەرەوە.";
-  return;
- }
- news.unshift({title,body});
- renderNews();
- document.getElementById("title").value="";
- document.getElementById("body").value="";
- document.getElementById("message").textContent="هەواڵەکە زیادکرا.";
-}
-
-renderNews();
-</script>
-</body>
-    </html>
-    
+<footer>© 2026 PREMIER SPORT</footer>
